@@ -1,0 +1,176 @@
+.login-pg {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100vh;
+  background-color: #fff;
+}
+
+.inpt-section {
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 40px;
+}
+
+.inpt-title small {
+  display: block;
+  margin-top: 8px;
+  color: #667085;
+}
+
+.input-wrap {
+  position: relative;
+}
+
+.input-wrap:focus {
+  border-color: #4f55d9;
+}
+
+.input-wrap .inpt {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 20px 20px 20px 50px;
+  border: 1px solid #bbbbbb;
+  outline: none;
+  border-radius: 8px;
+  font: inherit;
+}
+
+.input-wrap .inpt:focus {
+  border: 1.5px solid;
+  border-color: #4f55d9;
+}
+
+.input-icon {
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  transform: translateY(-50%);
+}
+
+
+.login-btn {
+  padding: 20px;
+  border: none;
+  width: 50%;
+  border-radius: 8px;
+  margin-top: 20px;
+  background-color: #5a22e4;
+  color: white;
+  cursor: pointer;
+  font-weight: bold;
+  font: inherit;
+  align-self: center;
+}
+
+.login-btn:hover {
+  background-color: #353ddf;
+}
+
+.brand-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: #f1f3ff;
+  color: #202b45;
+  padding-left: 32px;
+}
+
+.taskly-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.brand-name {
+  font-size: 50px;
+  font-weight: bold;
+}
+
+.brand-panel h2 {
+  font-size: 22px;
+}
+
+.brand-panel p {
+  color: #667085;
+  line-height: 1.5;
+}
+
+.taskly-img {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 50%;
+  height: auto;
+  align-self: center;
+}
+
+.taskly-logo .logo2 {
+  width: 80%;
+  height: 50%;
+}
+
+.btn-signup {
+  color: #4147c6;
+  border: none;
+  background-color: transparent;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.field-error {
+  margin: 0;
+  color: #d62d20;
+  font-size: 14px;
+}
+
+.todo-title.completed {
+  color: #a0a0a0;
+  text-decoration: line-through;
+}
+
+.password-hint {
+  color: #667085;
+  font-size: 13px;
+}
+
+@media (max-width: 700px) {
+  .login-pg {
+    grid-template-columns: 1fr;
+    margin: 16px;
+  }
+
+  .brand-panel {
+    padding: 28px;
+  }
+
+  .taskly-img {
+    height: 150px;
+    margin: 16px auto;
+  }
+
+  .inpt-section {
+    padding: 36px 0;
+  }
+}
+
+.password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 16px;
+  transform: translateY(-50%);
+  align-items: center;
+  border: none;
+  background: transparent;
+  color: #667085;
+  cursor: pointer;
+}
