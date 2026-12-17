@@ -23,6 +23,7 @@ const Dashboard = () => {
   const filteredTask = tasks.filter((task) => {
     if (activeFilter == "pending") return !task.completed;
     if (activeFilter == "completed") return !task.completed;
+    return true
   });
 
   const completedCount = tasks.filter((task) => task.completed).length;
