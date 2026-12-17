@@ -2,7 +2,6 @@ import React, { useState } from "react";
 import "../src/App.css";
 import Sidebar from "./component/SideBar.jsx";
 import Dashboard from "./component/Dashboard.jsx";
-// import Header from "./component/header.jsx";
 import Login from "./pages/Login.jsx";
 import Signup from "./pages/Signup.jsx";
 

@@ -75,7 +75,7 @@ body {
     font-size: 15px;
   }
 
-   main > section {
+  main > section {
     width: 100%;
     min-width: 0;
     box-sizing: border-box;
