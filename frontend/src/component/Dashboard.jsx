@@ -20,6 +20,11 @@ const Dashboard = () => {
   const [tasks, setTasks] = useState([]);
   const [taskTodelete, setTaskToDelete] = useState(null);
 
+  const filteredTask = tasks.filter((task) => {
+    if (activeFilter == "pending") return !task.completed;
+    if (activeFilter == "completed") return !task.completed;
+  });
+
   const completedCount = tasks.filter((task) => task.completed).length;
   const pendingCount = tasks.length - completedCount;
 
@@ -171,7 +176,7 @@ const Dashboard = () => {
           </div>
 
           <Taskitems
-            task={tasks}
+            task={filteredTask}
             onEdit={openEdit}
             onDelete={setTaskToDelete}
             onToggle={handleToggle}
