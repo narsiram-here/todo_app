@@ -6,7 +6,6 @@ import { IoExitOutline } from "react-icons/io5";
 
 const Sidebar = ({ activeTab, setActiveTab, onLogout }) => {
   const [menuOpen, setMenuOpen] = useState(false);
-
   const selectTab = (tab) => {
     setActiveTab(tab);
     setMenuOpen(false);
