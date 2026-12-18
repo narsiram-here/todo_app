@@ -12,6 +12,7 @@ import { loginUser } from "../api/user.js";
 
 const Login = ({ onlogin, onSignup, onError }) => {
   const [email, setEmail] = useState("");
+  const [islogging, setislogging] = useState(false);
   const [password, setPassword] = useState("");
   const [passwordError, setpasswordError] = useState("");
 
@@ -26,6 +27,7 @@ const Login = ({ onlogin, onSignup, onError }) => {
 
     const normalizedEmail = email.trim().toLowerCase();
 
+    setislogging(true);
     try {
       await loginUser({ email: normalizedEmail, password });
       onlogin();
@@ -34,6 +36,8 @@ const Login = ({ onlogin, onSignup, onError }) => {
       const message = error.message || "Unable to log in. Please try again.";
       setpasswordError(message);
       onError?.(message);
+    } finally {
+      setislogging(false);
     }
   };
 
@@ -122,8 +126,8 @@ const Login = ({ onlogin, onSignup, onError }) => {
             )}
           </div>
 
-          <button className="login-btn" type="submit">
-            Login now
+          <button className="signup-btn" type="submit" disabled={islogging}>
+            {islogging ? "logging..." : "Log In"}
           </button>
 
           <p>
