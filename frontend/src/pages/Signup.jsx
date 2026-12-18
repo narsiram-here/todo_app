@@ -6,6 +6,7 @@ import { registerUser } from "../api/user";
 
 const Signup = ({ onSignup, onlogin, onError }) => {
   const [errorMessage, setErrorMessage] = useState("");
+
   const [formdata, setformdata] = useState({
     name: "",
     email: "",
@@ -61,6 +62,7 @@ const Signup = ({ onSignup, onlogin, onError }) => {
               type="text"
               name="name"
               placeholder="Full name"
+              required
               value={formdata.name}
               onChange={handleChange}
             />
@@ -68,6 +70,7 @@ const Signup = ({ onSignup, onlogin, onError }) => {
               type="email"
               name="email"
               placeholder="Email Address"
+              required
               value={formdata.email}
               onChange={handleChange}
               title="Use at least 8 characters and include one symbol: !@#$%^&*"
@@ -96,6 +99,7 @@ const Signup = ({ onSignup, onlogin, onError }) => {
               type="password"
               name="confirmPassword"
               placeholder="Confirm Password"
+              required
               value={formdata.confirmPassword}
               onChange={handleChange}
             />
