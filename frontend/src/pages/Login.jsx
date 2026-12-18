@@ -10,7 +10,7 @@ import Logo from "../assets/logo.png";
 
 import { loginUser } from "../api/user.js";
 
-const Login = ({ onlogin, onSignup }) => {
+const Login = ({ onlogin, onSignup, onError }) => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [passwordError, setpasswordError] = useState("");
@@ -31,7 +31,9 @@ const Login = ({ onlogin, onSignup }) => {
       onlogin();
     } catch (error) {
       console.error("Login failed:", error);
-      setpasswordError(error.message || "Unable to log in. Please try again.");
+      const message = error.message || "Unable to log in. Please try again.";
+      setpasswordError(message);
+      onError?.(message);
     }
   };
 
@@ -79,9 +81,19 @@ const Login = ({ onlogin, onSignup }) => {
                 aria-label={showPassword ? "hide password" : "show password"}
               >
                 {showPassword ? (
-                  <VscEyeClosed aria-hidden="true" strokeWidth={1} size={20} color="black"/>
+                  <VscEyeClosed
+                    aria-hidden="true"
+                    strokeWidth={1}
+                    size={20}
+                    color="black"
+                  />
                 ) : (
-                  <VscEye aria-hidden="true" strokeWidth={1} size={20} color="black"/>
+                  <VscEye
+                    aria-hidden="true"
+                    strokeWidth={1}
+                    size={20}
+                    color="black"
+                  />
                 )}
               </button>
 
