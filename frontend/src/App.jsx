@@ -9,6 +9,7 @@ import Notification from "./component/Notification.jsx";
 const App = () => {
   const [activeTab, setActiveTab] = useState("dashboard");
   const [notification, setNotification] = useState(null);
+  const [redirectAfterAuth, setRedirectAfterAuth] = useState(false);
   const [isloggedIn, setloggedIn] = useState(
     () => localStorage.getItem("isloggedIn") == "true",
   );
@@ -22,13 +23,26 @@ const App = () => {
     return () => clearTimeout(timeoutId);
   }, [notification]);
 
+  useEffect(() => {
+    if (!redirectAfterAuth) return undefined;
+
+    const timeoutId = setTimeout(() => {
+      localStorage.setItem("isloggedIn", "true");
+      setloggedIn(true);
+      setNotification(null);
+      setRedirectAfterAuth(false);
+    }, 2500);
+
+    return () => clearTimeout(timeoutId);
+  }, [redirectAfterAuth]);
+
   const showNotification = (message, type = "success") => {
     setNotification({ message, type });
   };
 
-  const handleLogin = () => {
-    localStorage.setItem("isloggedIn", "true");
-    setloggedIn(true);
+  const handleAuthSuccess = (message) => {
+    showNotification(message);
+    setRedirectAfterAuth(true);
   };
 
   const handleLogout = () => {
@@ -42,10 +56,7 @@ const App = () => {
         <>
           <Notification notification={notification} />
           <Login
-            onlogin={() => {
-              handleLogin();
-              showNotification("Login successful");
-            }}
+            onlogin={() => handleAuthSuccess("Login successful")}
             onSignup={() => setAuthPage("signup")}
           />
         </>
@@ -56,10 +67,7 @@ const App = () => {
       <>
         <Notification notification={notification} />
         <Signup
-          onSignup={() => {
-            handleLogin();
-            showNotification("Account created successfully");
-          }}
+          onSignup={() => handleAuthSuccess("Account created successfully")}
           onlogin={() => setAuthPage("login")}
         />
       </>
