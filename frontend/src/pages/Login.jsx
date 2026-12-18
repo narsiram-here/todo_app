@@ -13,7 +13,6 @@ import { loginUser } from "../api/user.js";
 const Login = ({ onlogin, onSignup }) => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [emailerror, setemailerror] = useState("");
   const [passwordError, setpasswordError] = useState("");
 
   const [showPassword, setshowPassword] = useState(false);
@@ -23,32 +22,16 @@ const Login = ({ onlogin, onSignup }) => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setemailerror("");
     setpasswordError("");
 
     const normalizedEmail = email.trim().toLowerCase();
-    const users = JSON.parse(localStorage.getItem("user") || "[]");
-
-    const user = users.find(
-      (savedUser) => savedUser.email?.trim().toLowerCase() === normalizedEmail,
-    );
-
-    if (!user) {
-      setemailerror("Email not registered");
-      return;
-    }
-
-    if (user.password !== password) {
-      setpasswordError("Incorrect email or password");
-      return;
-    }
 
     try {
       await loginUser({ email: normalizedEmail, password });
       onlogin();
     } catch (error) {
       console.error("Login failed:", error);
-      setpasswordError("Unable to log in. Please try again.");
+      setpasswordError(error.message || "Unable to log in. Please try again.");
     }
   };
 
@@ -87,12 +70,6 @@ const Login = ({ onlogin, onSignup }) => {
                 required
               />
             </div>
-
-            {emailerror && (
-              <p className="field-error" role="alert">
-                {emailerror}
-              </p>
-            )}
 
             <div className="input-wrap">
               <button

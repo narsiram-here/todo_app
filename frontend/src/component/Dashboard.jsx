@@ -13,7 +13,7 @@ import Taskmodal from "./Modal.jsx";
 import Taskitems from "./TaskItems.jsx";
 import { addtoTask, updateTodo, getTodos, deleteTodo } from "../api/user.js";
 
-const Dashboard = () => {
+const Dashboard = ({ notify }) => {
   const [open, setOpen] = useState(false);
   const [selectedTask, setselectedtask] = useState();
   const [activeFilter, setActiveFilter] = useState("all");
@@ -62,8 +62,12 @@ const Dashboard = () => {
 
       setselectedtask(null);
       setOpen(false);
+      notify?.(selectedTask ? "Todo updated successfully" : "Todo created successfully");
+      return true;
     } catch (error) {
       console.error("Failed to save task:", error);
+      notify?.(error.message || "Failed to save todo", "error");
+      return false;
     }
   }
 

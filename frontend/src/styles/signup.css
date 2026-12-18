@@ -139,6 +139,12 @@
   font-size: 13px;
 }
 
+.field-error {
+  margin: 0;
+  color: #d62d20;
+  font-size: 14px;
+}
+
 @media (max-width: 700px) {
   .signup-pg {
     grid-template-columns: 1fr;

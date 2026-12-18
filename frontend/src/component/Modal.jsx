@@ -1,6 +1,5 @@
 // Create a task
 
-import { addtoTask } from "../api/user";
 import "../styles/modal.css";
 import React, { useState, useEffect } from "react";
 
@@ -13,9 +12,10 @@ const TodoModal = ({ open, task, onClose, addTask }) => {
     priority: "Medium",
   };
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
-    addTask(form);
+    const saved = await addTask(form);
+    if (!saved) return;
     setform(blank);
     onClose();
   }
@@ -36,7 +36,7 @@ const TodoModal = ({ open, task, onClose, addTask }) => {
         <div className="modal">
           <h2>{task ? "Edit Task" : "Add New Task"}</h2>
 
-          <form className="modal-form">
+          <form id="task-form" className="modal-form" onSubmit={handleSubmit}>
             <label>
               Task title
               <input
@@ -44,6 +44,7 @@ const TodoModal = ({ open, task, onClose, addTask }) => {
                 placeholder="Task title"
                 value={form.title}
                 onChange={(e) => setform({ ...form, title: e.target.value })}
+                required
               />
             </label>
 
@@ -97,23 +98,21 @@ const TodoModal = ({ open, task, onClose, addTask }) => {
           </form>
           <div className="modal-btn">
             <button
+              type="button"
               onClick={(e) => {
-                e.stopPropagation();
-                e.preventDefault();
                 onClose();
               }}
             >
               Cancel
             </button>
 
-            <input
+            <button
               className="modal-inpt"
-              type="button"
-              value={task ? "Save changes" : "Save Task"}
-              onClick={(e) => {
-                handleSubmit(e);
-              }}
-            />
+              type="submit"
+              form="task-form"
+            >
+              {task ? "Save changes" : "Save Task"}
+            </button>
           </div>
         </div>
       </div>

@@ -5,6 +5,7 @@ import Todo_list from "../assets/todo-list-png.webp";
 import { registerUser } from "../api/user";
 
 const Signup = ({ onSignup, onlogin }) => {
+  const [errorMessage, setErrorMessage] = useState("");
   const [formdata, setformdata] = useState({
     name: "",
     email: "",
@@ -18,22 +19,20 @@ const Signup = ({ onSignup, onlogin }) => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setErrorMessage("");
 
     if (formdata.password !== formdata.confirmPassword) {
-      alert("Passwords do not match");
+      setErrorMessage("Passwords do not match.");
       return;
     }
-    await registerUser(formdata);
 
-    const users = JSON.parse(localStorage.getItem("user") || "[]");
-    users.push({
-      name: formdata.name.trim(),
-      email: formdata.email.trim().toLowerCase(),
-      password: formdata.password,
-    });
-
-    localStorage.setItem("user", JSON.stringify(users));
-    onSignup();
+    try {
+      await registerUser(formdata);
+      onSignup();
+    } catch (error) {
+      console.error("Signup failed:", error);
+      setErrorMessage(error.message || "Unable to create account. Please try again.");
+    }
   };
 
   return (
@@ -95,7 +94,12 @@ const Signup = ({ onSignup, onlogin }) => {
               value={formdata.confirmPassword}
               onChange={handleChange}
             />
-            <button className="signup-btn"> Sign up</button>
+            {errorMessage && (
+              <p className="field-error" role="alert">
+                {errorMessage}
+              </p>
+            )}
+            <button className="signup-btn" type="submit">Sign up</button>
           </form>
 
           <p>
