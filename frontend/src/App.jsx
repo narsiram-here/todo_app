@@ -58,6 +58,7 @@ const App = () => {
           <Login
             onlogin={() => handleAuthSuccess("Login successful")}
             onSignup={() => setAuthPage("signup")}
+            onError={(message) => showNotification(message, "error")}
           />
         </>
       );
@@ -69,6 +70,7 @@ const App = () => {
         <Signup
           onSignup={() => handleAuthSuccess("Account created successfully")}
           onlogin={() => setAuthPage("login")}
+          onError={(message) => showNotification(message, "error")}
         />
       </>
     );
@@ -86,9 +88,7 @@ const App = () => {
           />
         </aside>
         <section className="dashboard-body">
-          {activeTab === "dashboard" && (
-            <Dashboard notify={showNotification} />
-          )}
+          {activeTab === "dashboard" && <Dashboard notify={showNotification} />}
           {activeTab === "tasklists" && <Tasklist />}
         </section>
       </main>
