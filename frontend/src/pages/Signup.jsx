@@ -4,7 +4,7 @@ import logo from "../assets/logo.png";
 import Todo_list from "../assets/todo-list-png.webp";
 import { registerUser } from "../api/user";
 
-const Signup = ({ onSignup, onlogin ,onError }) => {
+const Signup = ({ onSignup, onlogin, onError }) => {
   const [errorMessage, setErrorMessage] = useState("");
   const [formdata, setformdata] = useState({
     name: "",
@@ -22,7 +22,9 @@ const Signup = ({ onSignup, onlogin ,onError }) => {
     setErrorMessage("");
 
     if (formdata.password !== formdata.confirmPassword) {
-      setErrorMessage("Passwords do not match.");
+      const message = "Passwords do not match.";
+      setErrorMessage(message);
+      onError?.(message);
       return;
     }
 
@@ -31,10 +33,10 @@ const Signup = ({ onSignup, onlogin ,onError }) => {
       onSignup();
     } catch (error) {
       console.error("Signup failed:", error);
-      const message = "Passwords do not match.";
+      const message =
+        error.message || "Unable to create account. Please try again.";
       setErrorMessage(message);
       onError?.(message);
-      return;
     }
   };
 
