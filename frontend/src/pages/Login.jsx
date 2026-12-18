@@ -126,8 +126,8 @@ const Login = ({ onlogin, onSignup, onError }) => {
             )}
           </div>
 
-          <button className="signup-btn" type="submit" disabled={islogging}>
-            {islogging ? "logging..." : "Log In"}
+          <button className="login-btn" type="submit" disabled={islogging}>
+            {islogging ? "logging..." : "Login now"}
           </button>
 
           <p>
