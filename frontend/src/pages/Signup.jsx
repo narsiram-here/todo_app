@@ -6,7 +6,7 @@ import { registerUser } from "../api/user";
 
 const Signup = ({ onSignup, onlogin, onError }) => {
   const [errorMessage, setErrorMessage] = useState("");
-
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [formdata, setformdata] = useState({
     name: "",
     email: "",
@@ -29,6 +29,7 @@ const Signup = ({ onSignup, onlogin, onError }) => {
       return;
     }
 
+    setIsSubmitting(true);
     try {
       await registerUser(formdata);
       onSignup();
@@ -38,6 +39,8 @@ const Signup = ({ onSignup, onlogin, onError }) => {
         error.message || "Unable to create account. Please try again.";
       setErrorMessage(message);
       onError?.(message);
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -76,6 +79,9 @@ const Signup = ({ onSignup, onlogin, onError }) => {
               title="Use at least 8 characters and include one symbol: !@#$%^&*"
               aria-describedby="signup-password-hint"
             />
+            <small id="signup-email-hint" className="password-hint">
+              Enter a valid email address, e.g. name@example.com.
+            </small>
 
             <div className="sigup-password-hint">
               <input
@@ -108,8 +114,12 @@ const Signup = ({ onSignup, onlogin, onError }) => {
                 {errorMessage}
               </p>
             )}
-            <button className="signup-btn" type="submit">
-              Sign up
+            <button
+              className="signup-btn"
+              type="submit"
+              disabled={isSubmitting}
+            >
+              {isSubmitting ? "Creating account..." : "Sign up"}
             </button>
           </form>
 
